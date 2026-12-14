@@ -63,7 +63,7 @@ End
 To calculate-area-under-agriculture
   ;reports area under agriculture in terms of number of ha
   ;does not differentiate between smallholder and large plantations
-  let agri-cells count patches with [p_owner != -1]
+  let agri-cells count patches with [p_owner != -1 and p_owner != nobody]
   
   let agri-area agri-cells * patch_size ;convesion from cell into ha
   
