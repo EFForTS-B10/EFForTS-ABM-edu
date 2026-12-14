@@ -11,7 +11,8 @@ end
 
 to-report lut-parfile-management-order
   
-  let par_order (list "landuse" "management" "labor_function" "tinput_function" "invest_function" "price_tinput" "wages" "yield_factor" "external_income_factor")
+  let par_order (list "landuse" "management" "labor_function" "tinput_function" 
+    "invest_function" "price_tinput" "wages" "yield_factor" "external_income_factor")
   
   report par_order
 end

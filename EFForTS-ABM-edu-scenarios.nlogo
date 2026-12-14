@@ -10,12 +10,25 @@
 
 ; Additional code files included in this NetLogo model (accessable via the "Includes" dropdown menu)
 __includes [
-  "scr_ABM/input_maps.nls" "scr_ABM/input_prices.nls"
+  "scr_ABM/input_maps.nls"
+  "scr_ABM/input_prices.nls"
   "scr_ABM/output.nls"
   "scr_ABM/initialization.nls"
-  "scr_ABM/econ_capitalstock.nls" "scr_ABM/econ_invest.nls" "scr_ABM/econ_costs.nls" "scr_ABM/econ_consumption.nls" "scr_ABM/econ_production.nls" "scr_ABM/econ_cashflow.nls" "scr_ABM/econ_decision.nls" "scr_ABM/econ_optionmatrix.nls" "scr_ABM/econ_socialnw.nls" "scr_ABM/econ_factorinputs.nls"
+  "scr_ABM/econ_capitalstock.nls"
+  "scr_ABM/econ_invest.nls"
+  "scr_ABM/econ_costs.nls"
+  "scr_ABM/econ_consumption.nls"
+  "scr_ABM/econ_production.nls"
+  "scr_ABM/econ_cashflow.nls"
+  "scr_ABM/econ_decision.nls"
+  "scr_ABM/econ_optionmatrix.nls"
+  "scr_ABM/econ_socialnw.nls"
+  "scr_ABM/econ_factorinputs.nls"
   "scr_ABM/ecol_carbon.nls"
-  "scr_ABM/util_lut_functions.nls" "scr_ABM/util_paramfiles.nls" "scr_ABM/util_reporter.nls"
+  "scr_ABM/util_lut_functions.nls"
+  "scr_ABM/util_paramfiles.nls"
+  "scr_ABM/util_reporter.nls"
+  "scr_ABM/util_gui_defaults.nls"
 
   ; source files for education versions:
   "scr_ABM/edu/edu_scenarios.nls"
@@ -336,7 +349,7 @@ CHOOSER
 scenarios
 scenarios
 "CO" "CI" "CIL" "HO" "HI" "HIL"
-5
+2
 
 TEXTBOX
 189
@@ -358,8 +371,8 @@ Time [years]
 [% of owned cells]
 0.0
 10.0
-0.0
-10.0
+50.0
+50.0
 true
 true
 "" ""

@@ -8,9 +8,10 @@ globals [global-lut-carbon-sum] ; "lut-carbon-sum" is a local variable in the ma
 
 to reset-parameters
   ; reset parameters in Parameter tab
-  startup 
+  ; startup
+  set_global_constants ;; RBB
   ; show Parameter tab
-  xw:select-tab 2 ; TODO: selecting by tab's key doesn't work?
+  ; xw:select-tab 2 ; TODO: selecting by tab's key doesn't work?
 end
 
 
@@ -48,35 +49,43 @@ end
 to update-scenario-parameters
 
   ;; Set map:
-  xw:ask "which-map" [xw:set-selected-item  "hundred-farmers3"]
+  ; xw:ask "which-map" [xw:set-selected-item  "hundred-farmers3"]
+  set which-map "hundred-farmers3"
 
   ;; Set seed to random seed:
-  xw:ask "reproducible?" [xw:set-selected? FALSE]
+  ; xw:ask "reproducible?" [xw:set-selected? FALSE]
+  set reproducible? FALSE
   ;; Set price parameters:
   ifelse (member? scenarios (list "CO" "CI" "CIL"))
   [
-    xw:ask "price_scenario" [xw:set-selected-item  "constant_prices"]
+    ; xw:ask "price_scenario" [xw:set-selected-item  "constant_prices"]
+    set price_scenario "constant_prices"
   ]
   [
-    xw:ask "price_scenario" [xw:set-selected-item "historical_trends"]
+    ; xw:ask "price_scenario" [xw:set-selected-item "historical_trends"]
+    set price_scenario "historical_trends"
   ]
 
   ;; Set Inefficiency parameter:
   ifelse (member? scenarios (list "CI" "CIL" "HI" "HIL"))
   [
-    xw:ask "heterogeneous-hhs?" [xw:set-selected? TRUE]
+    ; xw:ask "heterogeneous-hhs?" [xw:set-selected? TRUE]
+    set heterogeneous-hhs? TRUE
   ]
   [
-    xw:ask "heterogeneous-hhs?" [xw:set-selected? FALSE]
+    ; xw:ask "heterogeneous-hhs?" [xw:set-selected? FALSE]
+    set heterogeneous-hhs? FALSE
   ]
 
   ;; Set Learning parameter:
   ifelse (member? scenarios (list "CIL" "HIL"))
   [
-    xw:ask "learning-spillover?" [xw:set-selected? TRUE]
+    ; xw:ask "learning-spillover?" [xw:set-selected? TRUE]
+    set learning-spillover? TRUE
   ]
   [
-    xw:ask "learning-spillover?" [xw:set-selected? FALSE]
+    ; xw:ask "learning-spillover?" [xw:set-selected? FALSE]
+    set learning-spillover? FALSE
   ]
 
 end
@@ -90,7 +99,7 @@ to do-scenario-replicates [replicates modelsteps outputfile]
 
 
   file-open outputfile
-  file-type "["
+;;RBB  file-type "["
   file-close
 
   ;; Do replicates:
@@ -100,13 +109,38 @@ to do-scenario-replicates [replicates modelsteps outputfile]
 
     ; Setup the model
     ca
-    load-globals-from-parameters-tab
+    ; load-globals-from-parameters-tab
+  ; Set the defaults from the file "scr_ABM/util_gui_defaults.nls"
+  set-efforts-abm-defaults
+  set price_scenario scenarios
+  update-scenario-parameters
+
+;;    set_global_constants ;; RBB
     setup-with-external-maps
     ; Turn off any output:
     ;set show-output? FALSE
 
     ; Open outputfile to write output
     file-open outputfile
+    ;;****Kerstin, eingefuegt, Anfang***
+    if i < 2 
+    [
+;;RBB      file-type "["
+      file-write "replicate"
+      file-write "tick"
+      file-write "Oilpalm_patches"
+      file-write "Rubber_patches"
+      file-write "Hh_consumption"
+      file-write "Carbon_in_OP"
+      file-write "Carbon_in_Rubber"
+      file-write "Carbon_total"
+      file-write "No_households"   ;; RBB
+      file-write "Avg_area_hh" ;; RBB 
+      file-write "Tot_area_fields" ;; RBB
+      file-print ""
+;;RBB      file-print " ]"  
+    ]
+    ;;****Kerstin, eingefuegt, Ende***
 
     ;; Run simulation for modelstep years:
     repeat modelsteps
@@ -117,16 +151,20 @@ to do-scenario-replicates [replicates modelsteps outputfile]
       update-time
 
       ; Store output of this time step in output file
-      file-type "["
+;;RBB      file-type "["
       file-write i
       file-write ticks
-      file-write count patches with [p_landuse = 0]
-      file-write count patches with [p_landuse = 1]
-    ;;file-write mean [h_consumption] of hhs
+      file-write count patches with [p_landuse = 0 and p_owner != nobody] ;;; RBB
+      file-write count patches with [p_landuse = 1 and p_owner != nobody] ;;; RBB
+      file-write mean [h_consumption] of hhs
       file-write (ifelse-value (area_under_agriculture > 0) [last item 0 carbon / area_under_agriculture][0])
       file-write (ifelse-value (area_under_agriculture > 0) [last item 1 carbon / area_under_agriculture][0])
       file-write (ifelse-value (area_under_agriculture > 0) [global-lut-carbon-sum / area_under_agriculture][0])
-      file-type "]"
+      file-write count hhs
+      file-write sum [h_area] of hhs / count hhs
+      file-write sum [h_area] of hhs
+;;      file-type "]"
+      file-type "\n"
     ]
 
     ; Close file after one run has finished
@@ -137,9 +175,9 @@ to do-scenario-replicates [replicates modelsteps outputfile]
   ]
 
   ;; Close output file
-  file-open outputfile
-  file-type "]"
-  file-close
+;;     file-open outputfile
+;;RBB  file-type "]"
+;;     file-close
 
 end
 
@@ -184,7 +222,7 @@ end
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 to scenarios-paint-plot-price
   
-  set-current-plot "Price History"  
+  set-current-plot "Price history"  
   foreach LUT-ids
   [
     LUT-id ->
@@ -257,8 +295,8 @@ to-report scenarios-calc-yield-gaps
       lut-id ->
       let yield_gap_lut []
       ask hhs [
-      let sum_actual_yield sum [p_actual_production] of h_patches with [p_landuse = lut-id]
-      let sum_optimal_yield sum [p_optimal_production] of h_patches with [p_landuse = lut-id]
+      let sum_actual_yield sum [p_actual_production] of h_patches with [p_landuse = lut-id and p_owner != nobody] ;;; RBB
+      let sum_optimal_yield sum [p_optimal_production] of h_patches with [p_landuse = lut-id and p_owner != nobody] ;;; RBB
       ;; If there is any optimal yield, calculate the yield gap:
       let my_yield_gap ifelse-value (sum_optimal_yield > 0) [(sum_optimal_yield - sum_actual_yield) / sum_optimal_yield * 100][0]
       set yield_gap_lut lput my_yield_gap yield_gap_lut
