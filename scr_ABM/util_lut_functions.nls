@@ -63,16 +63,22 @@ End
 
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 To-report lut_function_carbon_oilpalm [age]
-  report ((18.95 * age ^(0.5)) * 0.413) * 1.35 * patch_size
+  ifelse p_owner != nobody [ ;;; RBB
+    report ((18.95 * age ^(0.5)) * 0.413) * 1.35 * patch_size
+  ][ report 0] ;;; RBB
 end
 
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 To-report lut_function_carbon_rubber [age]
-  report 58.609 * exp(-13.696 * exp(-0.264 * age)) * patch_size
-end
+  ifelse p_owner != nobody [ ;;; RBB
+    report 58.609 * exp(-13.696 * exp(-0.264 * age)) * patch_size
+  ][ report 0] ;;; RBB
+end 
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 To-report lut_function_carbon_junglerubber [age]
-  report 70 * patch_size
+  ifelse p_owner != nobody [  ;;; RBB
+    report 70 * patch_size
+  ][ report 0] ;;; RBB
 end
 
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
