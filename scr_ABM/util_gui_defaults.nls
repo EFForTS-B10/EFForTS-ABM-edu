@@ -19,30 +19,31 @@ to set-efforts-abm-defaults
   set land-use-change-decision "only-one-field-per-year"
   set sim-time 50
 
-  set price_scenario "constant_prices"
+  ;; set price_scenario "constant_prices"
+  ;; set price_scenario "constant_prices"
   set price-fluctuation-percent 10
   set min-wealth 30
   set time-horizon 10
   set discount-rate 0.1
-  set initial-wealth-distribution "log-normal"
+  set initial-wealth-distribution "log-normal" ;; orig = constant
   set wealth-log-mean 7
   set wealth-log-sd 1
   set wealth-constant 10000
-  set init-wealth-correction-factor 10
+  set init-wealth-correction-factor 12 ;; orig = 10
   set consumption-on? TRUE
   set consumption_base 1000
   set consumption_frac_wealth 0.05
   set consumption_frac_cash 0.1
   set h_debt_years_max_bankrupt 5
-  set heterogeneous-hhs? FALSE
-  set learning-spillover? FALSE
+  ;; set heterogeneous-hhs? FALSE
+  ;; set learning-spillover? FALSE
   set setup-hh-network "hh-nw-kernel-distance"
   set hh-nw-param1 10
   set hh-nw-param2 50
   set spillover-share 1 
   set external_income 500
   set rent_rate_land 0.1
-  set rent_rate_capital_borrow 0.15
+  set rent_rate_capital_borrow 0.08 ;; orig = 0.15
   set land_price 750
   
   set LUT-0-folder "oilpalm"
