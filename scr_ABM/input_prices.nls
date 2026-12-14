@@ -195,6 +195,8 @@ to-report create-prices-prod
   
   ;; We can not implement this in the way like the other prices. 
   ;; Prdocution related means, we can not create the price matrix beforehand.
+  
+  report 0
 
 end
   
