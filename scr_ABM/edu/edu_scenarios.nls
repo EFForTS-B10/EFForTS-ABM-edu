@@ -184,7 +184,7 @@ end
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 to scenarios-paint-plot-price
   
-  set-current-plot "Historic Prices"  
+  set-current-plot "Price History"  
   foreach LUT-ids
   [
     LUT-id ->

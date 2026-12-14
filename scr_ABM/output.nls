@@ -19,24 +19,26 @@ To paint-landuse                                                                
   ask patches
   [
     if p_landuse = -100 [set pcolor matrix-color]                                                          
-    if p_landuse = 0 [set pcolor LUT-0-color + p_management]
-    if p_landuse = 1 [set pcolor LUT-1-color + p_management] 
-    if p_landuse = 2 [set pcolor LUT-2-color + p_management] 
-    if p_landuse = 3 [set pcolor LUT-3-color + p_management] 
-    if p_landuse = 4 [set pcolor LUT-4-color + p_management] 
-    if p_landuse = 5 [set pcolor inacc-color] 
+    if p_owner = nobody [set pcolor matrix-color] ;;; RBB                                                      
+    if (p_landuse = 0 and p_owner != nobody) [set pcolor LUT-0-color + p_management]
+    if (p_landuse = 1 and p_owner != nobody) [set pcolor LUT-1-color + p_management] 
+    if (p_landuse = 2 and p_owner != nobody) [set pcolor LUT-2-color + p_management] 
+    if (p_landuse = 3 and p_owner != nobody) [set pcolor LUT-3-color + p_management] 
+    if (p_landuse = 4 and p_owner != nobody) [set pcolor LUT-4-color + p_management] 
+    if (p_landuse = 5 and p_owner != nobody) [set pcolor inacc-color] 
     if (show-roads? and p_road = 1) [set pcolor road-color]
     if (show-homebases? and p_homebase > 0) [set pcolor hh-color]
-  ]  
-End
+  ]
+end
 
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 to paint-hhs
-ask hhs [set color hh-color]
+  ask hhs [set color hh-color]
 end
 
 ;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 to paint-fields-by-households
+  ask patches with [p_owner = nobody] [set pcolor matrix-color]
   ask hhs
   [
     set color who 
@@ -44,6 +46,9 @@ to paint-fields-by-households
     [
       set pcolor [who] of myself
     ]
+  ]
+  ask patches [
+    if (show-roads? and p_road = 1) [set pcolor road-color]
   ]
 end
 
@@ -403,7 +408,7 @@ To calculate_LUT_fractions
 
   set LUT-fractions []
   
-  let owned_patches patches with [p_owner != -1 and p_owner != -100]
+  let owned_patches patches with [p_owner != -1 and p_owner != -100 and p_owner != nobody] ;;; RBB
   
   foreach LUT-ids
   [
