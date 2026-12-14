@@ -145,8 +145,8 @@ hhs-own
   h_debt_years        ; consecutive years where household has debts > 0
   h_inefficiencies    ; inefficiency factors [0,1]
   h_inefficiencies_temp ; inefficiency factors [0,1]
-  h_connected_hhs             ; other households that are connected within the social network
-  h_management       ; List with management ids for each LUT
+  h_connected_hhs     ; other households that are connected within the social network
+  h_management        ; List with management ids for each LUT
   h_land-use-change
 ]
 
@@ -272,11 +272,11 @@ End
 GRAPHICS-WINDOW
 854
 106
-1762
-1015
+1562
+815
 -1
 -1
-9.0
+7.0
 1
 10
 1
@@ -297,10 +297,10 @@ ticks
 30.0
 
 SLIDER
-33
-57
-172
-90
+39
+45
+178
+78
 n-replicates
 n-replicates
 1
@@ -312,10 +312,10 @@ NIL
 HORIZONTAL
 
 BUTTON
-33
-153
-170
-186
+39
+141
+176
+174
 Run scenario!
 run-scenario
 NIL
@@ -329,30 +329,30 @@ NIL
 1
 
 CHOOSER
-32
-96
-170
-141
+38
+84
+176
+129
 scenarios
 scenarios
 "CO" "CI" "CIL" "HO" "HI" "HIL"
-2
+5
 
 TEXTBOX
 189
 70
 718
-183
+199
 C0 : Constant prices (C), No inefficiencies (0)\nCI  : Constant prices (C), Heterogeneous inefficient households and no learning (I)\nCIL :  Constant prices (C), Heterogeneous inefficient households and learning (IL)\n\nH0 : Historical trends (H), No inefficiencies (0)\nHI : Historical trends (H), Heterogeneous inefficient households and no learning (I)\nHIL : Historical trends (H), Heterogeneous inefficient households and learning (IL)
 12
 0.0
 1
 
 PLOT
-23
-215
-413
-468
+30
+190
+420
+443
 Land use type fractions
 Time [years]
 [% of owned cells]
@@ -366,10 +366,10 @@ true
 PENS
 
 PLOT
-421
-216
-833
-468
+428
+191
+840
+443
 Carbon storage in agricultural area
 Time [years]
 [t/ha]
@@ -383,10 +383,10 @@ true
 PENS
 
 PLOT
-23
-476
-414
-738
+30
+451
+421
+713
 Household consumption
 Time [years]
 [US-Dollar / Household]
@@ -400,11 +400,11 @@ true
 PENS
 
 PLOT
-24
-744
-416
-935
-Historic Prices
+29
+722
+421
+913
+Price history
 Time [years]
 US-Dollar / t
 0.0
@@ -417,20 +417,20 @@ true
 PENS
 
 TEXTBOX
-16
-11
-320
-58
+299
+15
+603
+62
 EFForTS-ABM
 36
 64.0
 1
 
 PLOT
-421
-477
-833
-738
+428
+452
+840
+713
 Yield Gap
 Time [years]
 [% of optimal yield]
@@ -529,16 +529,6 @@ NIL
 NIL
 NIL
 NIL
-1
-
-TEXTBOX
-207
-185
-357
-203
-NIL
-12
-0.0
 1
 
 @#$#@#$#@
